@@ -1,35 +1,145 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Members | Team Task Manager</title>
-  <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Members | Team Task Manager</title>
+
+    <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
-  <header class="site-header"><div class="container header-inner">
-    <a class="brand" href="../index.html">Team Task Manager</a>
-    <nav><a href="../index.html">Dashboard</a><a href="tasks.html">Tasks</a><a href="members.html">Members</a></nav>
-  </div></header>
-  <main class="container">
-    <div class="page-title"><p class="eyebrow">THE TEAM</p><h1>Team members</h1><p class="muted">The four contributors practising GitHub collaboration.</p></div>
-    <section id="member-list" class="stats-grid"></section>
-  </main>
-  <footer class="container footer">Member information is starter sample data.</footer>
-  <script src="../js/members.js"></script>
-  <script>
-    const root = document.getElementById("member-list");
-    TEAM_MEMBERS.forEach(member => {
-      const card = document.createElement("article");
-      card.className = "stat-card";
-      const role = document.createElement("span");
-      role.textContent = "Project contributor";
-      const name = document.createElement("strong");
-      name.style.fontSize = "19px";
-      name.textContent = member.name;
-      card.append(role, name);
-      root.append(card);
-    });
-  </script>
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a class="brand" href="../index.html">
+                Team Task Manager
+            </a>
+
+            <nav>
+                <a href="../index.html">Dashboard</a>
+                <a href="tasks.html">Tasks</a>
+                <a href="members.html">Members</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <div class="page-title">
+            <p class="eyebrow">THE TEAM</p>
+
+            <h1>Team Members</h1>
+
+            <p class="muted">
+                Manage team members and their assigned tasks.
+            </p>
+        </div>
+
+
+        <!-- Assign Task Section -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TASK MANAGEMENT</p>
+                    <h2>Assign New Task</h2>
+                </div>
+            </div>
+
+            <form id="assign-task-form">
+
+                <div class="form-group">
+
+                    <label for="task-title">
+                        Task Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="task-title"
+                        placeholder="Enter task title"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="task-description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="task-description"
+                        placeholder="Enter task description"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="assigned-member">
+                        Assign To
+                    </label>
+
+                    <select id="assigned-member" required>
+
+                        <option value="">
+                            Select Team Member
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="button">
+                    Assign Task
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Team Members -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">OUR TEAM</p>
+                    <h2>Team Members</h2>
+                </div>
+
+            </div>
+
+            <div id="member-list" class="stats-grid"></div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="container footer">
+        Team Task Manager · Members Management
+    </footer>
+
+
+    <script src="../js/members.js"></script>
+    <script src="../js/tasks.js"></script>
+    <script src="../js/member-management.js"></script>
+
 </body>
 </html>
