@@ -1,89 +1,61 @@
 
-// Get HTML elements
-const taskForm = document.getElementById("taskForm");
-const tasksContainer = document.getElementById("tasksContainer");
+const TASKS_STORAGE_KEY = "teamTaskManager.tasks";
 
-// Load saved tasks from Local Storage
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-
-// Save tasks to Local Storage
-function saveTasks() {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
+// Get all tasks
+function getTasks() {
+    try {
+        return JSON.parse(
+            localStorage.getItem(TASKS_STORAGE_KEY)
+        ) || [];
+    } catch (error) {
+        console.error("Could not read saved tasks:", error);
+        return [];
+    }
 }
 
-// Display all tasks
-function displayTasks() {
+// Save tasks
+function saveTasks(tasks) {
+    localStorage.setItem(
+        TASKS_STORAGE_KEY,
+        JSON.stringify(tasks)
+    );
+}
 
-    tasksContainer.innerHTML = "";
+// Create task
+function createTask(task) {
+    const tasks = getTasks();
 
-    if (tasks.length === 0) {
-        tasksContainer.innerHTML = "<p>No tasks available.</p>";
-        return;
-    }
+    tasks.push({
+        id: crypto.randomUUID
+            ? crypto.randomUUID()
+            : String(Date.now()),
 
-    tasks.forEach(function(task) {
-
-        const taskCard = document.createElement("div");
-        taskCard.className = "task-card";
-
-        const title = document.createElement("h3");
-        title.textContent = task.title;
-
-        const description = document.createElement("p");
-        description.textContent = task.description || "No description";
-
-        const priority = document.createElement("p");
-        priority.className = "priority";
-        priority.textContent = "Priority: " + task.priority;
-
-        const dueDate = document.createElement("p");
-        dueDate.textContent = "Due Date: " + (task.date || "Not specified");
-
-        taskCard.append(title, description, priority, dueDate);
-        tasksContainer.appendChild(taskCard);
+        title: task.title,
+        description: task.description || "",
+        assignee: task.assignee || "Unassigned",
+        status: task.status || "Pending",
+        createdAt: new Date().toISOString()
     });
+
+    saveTasks(tasks);
 }
 
-// Add a new task
-function addTask(event) {
+// Update task
+function updateTask(id, updates) {
+    const tasks = getTasks().map(task =>
+        task.id === id
+            ? { ...task, ...updates }
+            : task
+    );
 
-    event.preventDefault();
-
-    const title = document.getElementById("taskTitle").value.trim();
-    const description = document.getElementById("taskDescription").value.trim();
-    const priority = document.getElementById("taskPriority").value;
-    const date = document.getElementById("taskDate").value;
-
-    // Validate task title
-    if (title === "") {
-        alert("Please enter a task title.");
-        return;
-    }
-
-    // Create task object
-    const newTask = {
-        id: Date.now(),
-        title: title,
-        description: description,
-        priority: priority,
-        date: date
-    };
-
-    // Add task to array
-    tasks.push(newTask);
-
-    // Save and display tasks
-    saveTasks();
-    displayTasks();
-
-    // Clear form
-    taskForm.reset();
-
-    alert("Task added successfully!");
+    saveTasks(tasks);
 }
 
-// Form submission event
-taskForm.addEventListener("submit", addTask);
+// Delete task
+function deleteTask(id) {
+    const tasks = getTasks().filter(
+        task => task.id !== id
+    );
 
-// Display saved tasks when page loads
-displayTasks();
+    saveTasks(tasks);
+}
