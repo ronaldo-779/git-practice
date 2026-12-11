@@ -50,3 +50,58 @@ button.secondary { background: #e9edf5; color: #344054; }
   .form-grid { grid-template-columns: 1fr; }
   .field.full { grid-column: auto; }
 }
+
+/* Task Edit and Management */
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.edit-button {
+    margin-top: 0;
+    padding: 8px 15px;
+    font-size: 13px;
+}
+
+.button.secondary {
+    background: #e9edf5;
+    color: #344054;
+}
+
+.task-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-info h3 {
+    overflow-wrap: anywhere;
+}
+
+.task-info p {
+    overflow-wrap: anywhere;
+}
+
+#edit-task-form,
+#task-form {
+    margin-top: 18px;
+}
+
+#edit-task-form .form-grid,
+#task-form .form-grid {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    .task-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

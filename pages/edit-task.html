@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Task | Team Task Manager</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="container header-inner">
+
+        <a class="brand" href="../index.html">
+            Team Task Manager
+        </a>
+
+        <nav>
+            <a href="../index.html">Dashboard</a>
+            <a href="tasks.html">Tasks</a>
+            <a href="members.html">Members</a>
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <div class="page-title">
+
+        <p class="eyebrow">TASK MANAGEMENT</p>
+
+        <h1>Edit Task</h1>
+
+        <p class="muted">
+            Update task information and progress.
+        </p>
+
+    </div>
+
+
+    <section class="panel">
+
+        <h2>Task Details</h2>
+
+        <form id="edit-task-form">
+
+            <div class="form-grid">
+
+                <div class="field full">
+
+                    <label for="edit-title">Task Title</label>
+
+                    <input
+                        type="text"
+                        id="edit-title"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label for="edit-description">Description</label>
+
+                    <textarea
+                        id="edit-description"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="edit-assignee">
+                        Assigned To
+                    </label>
+
+                    <select id="edit-assignee" required>
+                        <option value="">Select Member</option>
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="edit-status">Task Status</label>
+
+                    <select id="edit-status">
+
+                        <option value="Pending">Pending</option>
+
+                        <option value="In Progress">
+                            In Progress
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+                <a href="tasks.html" class="button secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<footer class="container footer">
+    Team Task Manager · Edit Task
+</footer>
+
+
+<script src="../js/members.js"></script>
+<script src="../js/tasks.js"></script>
+<script src="../js/task-edit.js"></script>
+
+</body>
+</html>
