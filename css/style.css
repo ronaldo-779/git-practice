@@ -50,3 +50,12 @@ button.secondary { background: #e9edf5; color: #344054; }
   .form-grid { grid-template-columns: 1fr; }
   .field.full { grid-column: auto; }
 }
+
+/* Member task cards: edit / delete */
+.task-item { padding: 14px; border: 1px solid #edf0f5; border-radius: 10px; }
+.task-item h3 { margin: 0 0 6px; font-size: 16px; }
+.task-item p { margin: 0 0 10px; color: #667085; font-size: 13px; }
+.task-item label { display: block; margin-bottom: 6px; }
+.task-actions { display: flex; gap: 10px; margin-top: 12px; }
+button.danger { background: #d92d20; color: #fff; }
+.task-edit-form { display: grid; gap: 12px; }
