@@ -50,3 +50,11 @@ button.secondary { background: #e9edf5; color: #344054; }
   .form-grid { grid-template-columns: 1fr; }
   .field.full { grid-column: auto; }
 }
+/* Task actions: status dropdown, edit, delete */
+.task-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.task-actions .status-select { width: auto; padding: 8px 10px; }
+.task-actions button { padding: 8px 14px; }
+.btn-edit { background: #e9edf5; color: #344054; }
+.btn-delete { background: #fde8e6; color: #b42318; }
+.btn-delete:hover { background: #fbd5d1; }
+.form-actions [hidden] { display: none; }

@@ -22,7 +22,7 @@
           <div class="field"><label for="task-assignee">Assigned to</label><select id="task-assignee"><option>Member 1</option><option>Member 2</option><option>Member 3</option><option>Member 4</option><option>Unassigned</option></select></div>
           <div class="field"><label for="task-status">Status</label><select id="task-status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
         </div>
-        <div class="form-actions"><button type="submit">Add task</button></div>
+        <div class="form-actions"><button type="submit" id="task-submit">Add task</button><button type="button" id="task-cancel" class="secondary" hidden>Cancel</button></div>
       </form>
     </section>
     <section class="panel" style="margin-top:18px">
@@ -36,6 +36,29 @@
   <script>
     const form = document.getElementById("task-form");
     const list = document.getElementById("task-list");
+    const submitBtn = document.getElementById("task-submit");
+    const cancelBtn = document.getElementById("task-cancel");
+    let editingId = null;
+
+    function startEdit(task) {
+      editingId = task.id;
+      document.getElementById("task-title").value = task.title;
+      document.getElementById("task-description").value = task.description;
+      document.getElementById("task-assignee").value = task.assignee;
+      document.getElementById("task-status").value = task.status;
+      submitBtn.textContent = "Save changes";
+      cancelBtn.hidden = false;
+      form.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("task-title").focus();
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      form.reset();
+      submitBtn.textContent = "Add task";
+      cancelBtn.hidden = true;
+    }
+    cancelBtn.addEventListener("click", cancelEdit);
 
     function renderTasks() {
       const tasks = getTasks();
@@ -56,10 +79,40 @@
         title.textContent = task.title;
         desc.textContent = `${task.assignee} · ${task.description}`;
         details.append(title, desc);
-        const status = document.createElement("span");
-        status.className = "badge";
-        status.textContent = task.status;
-        row.append(details, status);
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const statusSelect = document.createElement("select");
+        statusSelect.className = "status-select";
+        ["Pending", "In Progress", "Completed"].forEach(option => {
+          const opt = document.createElement("option");
+          opt.textContent = option;
+          opt.selected = option === task.status;
+          statusSelect.append(opt);
+        });
+        statusSelect.addEventListener("change", () => {
+          changeTaskStatus(task.id, statusSelect.value);
+          renderTasks();
+        });
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn-edit";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => startEdit(task));
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "btn-delete";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => {
+          if (editingId === task.id) cancelEdit();
+          removeTask(task.id);
+        });
+
+        actions.append(statusSelect, editBtn, deleteBtn);
+        row.append(details, actions);
         list.append(row);
       });
     }
@@ -68,15 +121,22 @@
       event.preventDefault();
       const title = document.getElementById("task-title").value.trim();
       if (!title) return;
-      createTask({
+      const data = {
         title,
         description: document.getElementById("task-description").value.trim(),
         assignee: document.getElementById("task-assignee").value,
         status: document.getElementById("task-status").value
-      });
-      form.reset();
+      };
+      if (editingId) {
+        updateTask(editingId, data);
+        cancelEdit();
+      } else {
+        createTask(data);
+        form.reset();
+      }
       renderTasks();
     });
+
     renderTasks();
   </script>
 </body>
