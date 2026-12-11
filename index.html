@@ -1,59 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team Task Manager</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Task Manager</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Team Task Manager</a>
+      <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="pages/tasks.html">Tasks</a>
+        <a href="pages/members.html">Members</a>
+      </nav>
+    </div>
+  </header>
 
-    <header>
-        <h1>Team Task Manager</h1>
-        <p>Organize your team's work efficiently</p>
-    </header>
+  <main class="container">
+    <section class="welcome">
+      <p class="eyebrow">TEAM WORKSPACE</p>
+      <h1>Manage your team's work</h1>
+      <p class="muted">Create tasks, track progress and keep everyone moving together.</p>
+      <a class="button" href="pages/tasks.html">View tasks</a>
+    </section>
 
-    <main class="container">
+    <section class="stats-grid" aria-label="Task summary">
+      <article class="stat-card"><span>Total tasks</span><strong id="total-count">0</strong></article>
+      <article class="stat-card"><span>Pending</span><strong id="pending-count">0</strong></article>
+      <article class="stat-card"><span>In progress</span><strong id="progress-count">0</strong></article>
+      <article class="stat-card"><span>Completed</span><strong id="completed-count">0</strong></article>
+    </section>
 
-        <section class="task-form">
-            <h2>Add New Task</h2>
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">OVERVIEW</p><h2>Recent tasks</h2></div>
+        <a href="pages/tasks.html">See all tasks →</a>
+      </div>
+      <div id="recent-tasks" class="task-list">
+        <p class="empty-state">No tasks yet. Add your first task from the Tasks page.</p>
+      </div>
+    </section>
+  </main>
 
-            <form id="taskForm">
-
-                <label for="taskTitle">Task Title</label>
-                <input type="text" id="taskTitle"
-                       placeholder="Enter task title" required>
-
-                <label for="taskDescription">Description</label>
-                <textarea id="taskDescription"
-                          placeholder="Enter task description"></textarea>
-
-                <label for="taskPriority">Priority</label>
-                <select id="taskPriority">
-                    <option value="Low">Low</option>
-                    <option value="Medium" selected>Medium</option>
-                    <option value="High">High</option>
-                </select>
-
-                <label for="taskDate">Due Date</label>
-                <input type="date" id="taskDate">
-
-                <button type="submit">Add Task</button>
-
-            </form>
-        </section>
-
-        <section class="task-list">
-            <h2>Available Tasks</h2>
-
-            <div id="tasksContainer">
-                <!-- Tasks will appear here -->
-            </div>
-        </section>
-
-    </main>
-
-    <script src="js/tasks.js"></script>
+  <footer class="container footer">Git & GitHub team practice project · Frontend starter</footer>
+  <script src="js/tasks.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
