@@ -1,83 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tasks | Team Task Manager</title>
-  <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks | Team Task Manager</title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
-  <header class="site-header"><div class="container header-inner">
-    <a class="brand" href="../index.html">Team Task Manager</a>
-    <nav><a href="../index.html">Dashboard</a><a href="tasks.html">Tasks</a><a href="members.html">Members</a></nav>
-  </div></header>
-  <main class="container">
-    <div class="page-title"><p class="eyebrow">TASK MANAGEMENT</p><h1>Tasks</h1><p class="muted">Add and view work for your team.</p></div>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="../index.html">Team Task Manager</a>
+
+        <nav>
+            <a href="../index.html">Dashboard</a>
+            <a href="tasks.html">Tasks</a>
+            <a href="members.html">Members</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="page-title">
+        <p class="eyebrow">TASK MANAGEMENT</p>
+        <h1>Team Tasks</h1>
+        <p class="muted">Add and view work for your team.</p>
+    </div>
+
+    <!-- Add Task Form -->
+
     <section class="panel">
-      <h2>Add a task</h2>
-      <form id="task-form">
-        <div class="form-grid">
-          <div class="field full"><label for="task-title">Task title</label><input id="task-title" required maxlength="80" placeholder="e.g. Create dashboard layout"></div>
-          <div class="field full"><label for="task-description">Description</label><textarea id="task-description" placeholder="Add a short description"></textarea></div>
-          <div class="field"><label for="task-assignee">Assigned to</label><select id="task-assignee"><option>Member 1</option><option>Member 2</option><option>Member 3</option><option>Member 4</option><option>Unassigned</option></select></div>
-          <div class="field"><label for="task-status">Status</label><select id="task-status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+
+        <h2>Add a task</h2>
+
+        <form id="task-form">
+
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label for="task-title">Task title</label>
+                    <input
+                        type="text"
+                        id="task-title"
+                        placeholder="e.g. Create dashboard layout"
+                        required
+                    >
+                </div>
+
+                <div class="field full">
+                    <label for="task-description">Description</label>
+                    <textarea
+                        id="task-description"
+                        placeholder="Add a short description"
+                    ></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="task-assignee">Assigned to</label>
+                    <select id="task-assignee" required>
+                        <option value="">Select member</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="task-status">Status</label>
+                    <select id="task-status">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Add task</button>
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- All Tasks -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <h2>All tasks</h2>
         </div>
-        <div class="form-actions"><button type="submit">Add task</button></div>
-      </form>
-    </section>
-    <section class="panel" style="margin-top:18px">
-      <div class="section-heading"><h2>All tasks</h2></div>
-      <div id="task-list" class="task-list"><p class="empty-state">No tasks added yet.</p></div>
-    </section>
-  </main>
-  <footer class="container footer">Task data is saved in this browser only.</footer>
-  <script src="../js/tasks.js"></script>
-  <script src="../js/task-operations.js"></script>
-  <script>
-    const form = document.getElementById("task-form");
-    const list = document.getElementById("task-list");
 
-    function renderTasks() {
-      const tasks = getTasks();
-      list.innerHTML = "";
-      if (!tasks.length) {
-        const empty = document.createElement("p");
-        empty.className = "empty-state";
-        empty.textContent = "No tasks added yet.";
-        list.append(empty);
-        return;
-      }
-      tasks.forEach(task => {
-        const row = document.createElement("article");
-        row.className = "task-row";
-        const details = document.createElement("div");
-        const title = document.createElement("h3");
-        const desc = document.createElement("p");
-        title.textContent = task.title;
-        desc.textContent = `${task.assignee} · ${task.description}`;
-        details.append(title, desc);
-        const status = document.createElement("span");
-        status.className = "badge";
-        status.textContent = task.status;
-        row.append(details, status);
-        list.append(row);
-      });
-    }
+        <div id="all-tasks" class="task-list">
 
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      const title = document.getElementById("task-title").value.trim();
-      if (!title) return;
-      createTask({
-        title,
-        description: document.getElementById("task-description").value.trim(),
-        assignee: document.getElementById("task-assignee").value,
-        status: document.getElementById("task-status").value
-      });
-      form.reset();
-      renderTasks();
-    });
-    renderTasks();
-  </script>
+            <p class="empty-state">No tasks available.</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="container footer">
+    Task data is saved in this browser only.
+</footer>
+
+
+<script src="../js/members.js"></script>
+<script src="../js/tasks.js"></script>
+<script src="../js/task-operations.js"></script>
+
 </body>
 </html>
