@@ -96,3 +96,33 @@ if (taskId) {
     alert("No task selected.");
     window.location.href = "tasks.html";
 }
+
+// Delete task functionality
+
+const deleteButton = document.getElementById("delete-task-button");
+
+deleteButton.addEventListener("click", function() {
+
+    const task = findTask();
+
+    if (!task) {
+        alert("Task not found!");
+        return;
+    }
+
+    const confirmDelete = confirm(
+        `Are you sure you want to delete "${task.title}"?`
+    );
+
+    if (confirmDelete) {
+
+        // Delete task using existing helper function
+        deleteTask(taskId);
+
+        alert("Task deleted successfully!");
+
+        // Return to All Tasks page
+        window.location.href = "tasks.html";
+    }
+
+});
