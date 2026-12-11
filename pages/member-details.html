@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Member Details | Team Task Manager</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <div class="container header-inner">
+
+            <a class="brand" href="../index.html">
+                Team Task Manager
+            </a>
+
+            <nav>
+                <a href="../index.html">Dashboard</a>
+                <a href="tasks.html">Tasks</a>
+                <a href="members.html">Members</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <div class="page-title">
+
+            <p class="eyebrow">MEMBER DETAILS</p>
+
+            <h1 id="member-name">Loading...</h1>
+
+            <p class="muted">
+                View assigned tasks and manage progress.
+            </p>
+
+            <a href="members.html">
+                ← Back to Members
+            </a>
+
+        </div>
+
+
+        <!-- Task Summary -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span>Total Tasks</span>
+                <strong id="total-tasks">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Pending</span>
+                <strong id="pending-tasks">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>In Progress</span>
+                <strong id="progress-tasks">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Completed</span>
+                <strong id="completed-tasks">0</strong>
+            </article>
+
+        </section>
+
+
+        <!-- Assigned Tasks -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">WORK MANAGEMENT</p>
+                    <h2>Assigned Tasks</h2>
+                </div>
+
+            </div>
+
+            <div id="member-task-list" class="task-list">
+
+                <p class="empty-state">
+                    Loading tasks...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="container footer">
+        Team Task Manager · Member Details
+    </footer>
+
+
+    <script src="../js/members.js"></script>
+    <script src="../js/tasks.js"></script>
+    <script src="../js/member-details.js"></script>
+
+</body>
+</html>
