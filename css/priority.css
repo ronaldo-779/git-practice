@@ -1,0 +1,5 @@
+.badge.priority-high { background: #fde8e6; color: #b42318; }
+.badge.priority-medium { background: #fef3d6; color: #93540a; }
+.badge.priority-low { background: #e3f6e8; color: #1e6b37; }
+.priority-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+.priority-controls select { width: auto; padding: 8px 10px; }

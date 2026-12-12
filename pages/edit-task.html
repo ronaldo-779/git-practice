@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,6 +8,7 @@
     <title>Edit Task | Team Task Manager</title>
 
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/priority.css">
 </head>
 
 <body>
@@ -45,6 +45,22 @@
         </p>
 
     </div>
+
+<div class="form-actions">
+
+    <button type="submit">
+        Save Changes
+    </button>
+
+    <button type="button" id="delete-task-button" class="danger-button">
+        Delete Task
+    </button>
+
+    <a href="tasks.html" class="button secondary">
+        Cancel
+    </a>
+
+</div>
 
 
     <section class="panel">
@@ -112,6 +128,15 @@
 
                 </div>
 
+                <div class="field">
+                    <label for="priority-select">Priority</label>
+                    <select id="priority-select">
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
             </div>
 
 
@@ -141,6 +166,7 @@
 
 <script src="../js/members.js"></script>
 <script src="../js/tasks.js"></script>
+<script src="../js/priority.js"></script>
 <script src="../js/task-edit.js"></script>
 
 </body>

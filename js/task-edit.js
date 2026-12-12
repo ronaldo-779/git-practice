@@ -1,4 +1,3 @@
-
 const params = new URLSearchParams(window.location.search);
 
 const taskId = params.get("id");
@@ -53,6 +52,7 @@ function loadTaskDetails() {
         : "";
 
     statusInput.value = task.status || "Pending";
+    document.getElementById("priority-select").value = getPriority(task);
 
     return true;
 }
@@ -79,7 +79,8 @@ editForm.addEventListener("submit", function(event) {
         title: title,
         description: descriptionInput.value.trim(),
         assignee: assigneeInput.value,
-        status: statusInput.value
+        status: statusInput.value,
+        priority: document.getElementById("priority-select").value
     });
 
     alert("Task updated successfully!");
@@ -96,3 +97,33 @@ if (taskId) {
     alert("No task selected.");
     window.location.href = "tasks.html";
 }
+
+// Delete task functionality
+
+const deleteButton = document.getElementById("delete-task-button");
+
+deleteButton.addEventListener("click", function() {
+
+    const task = findTask();
+
+    if (!task) {
+        alert("Task not found!");
+        return;
+    }
+
+    const confirmDelete = confirm(
+        `Are you sure you want to delete "${task.title}"?`
+    );
+
+    if (confirmDelete) {
+
+        // Delete task using existing helper function
+        deleteTask(taskId);
+
+        alert("Task deleted successfully!");
+
+        // Return to All Tasks page
+        window.location.href = "tasks.html";
+    }
+
+});
