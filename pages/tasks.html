@@ -1,143 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tasks | Team Task Manager</title>
-  <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks | Team Task Manager</title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
-  <header class="site-header"><div class="container header-inner">
-    <a class="brand" href="../index.html">Team Task Manager</a>
-    <nav><a href="../index.html">Dashboard</a><a href="tasks.html">Tasks</a><a href="members.html">Members</a></nav>
-  </div></header>
-  <main class="container">
-    <div class="page-title"><p class="eyebrow">TASK MANAGEMENT</p><h1>Tasks</h1><p class="muted">Add and view work for your team.</p></div>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="../index.html">Team Task Manager</a>
+
+        <nav>
+            <a href="../index.html">Dashboard</a>
+            <a href="tasks.html">Tasks</a>
+            <a href="members.html">Members</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="page-title">
+        <p class="eyebrow">TASK MANAGEMENT</p>
+        <h1>Team Tasks</h1>
+        <p class="muted">Add and view work for your team.</p>
+    </div>
+
+    <!-- Add Task Form -->
+
     <section class="panel">
-      <h2>Add a task</h2>
-      <form id="task-form">
-        <div class="form-grid">
-          <div class="field full"><label for="task-title">Task title</label><input id="task-title" required maxlength="80" placeholder="e.g. Create dashboard layout"></div>
-          <div class="field full"><label for="task-description">Description</label><textarea id="task-description" placeholder="Add a short description"></textarea></div>
-          <div class="field"><label for="task-assignee">Assigned to</label><select id="task-assignee"><option>Member 1</option><option>Member 2</option><option>Member 3</option><option>Member 4</option><option>Unassigned</option></select></div>
-          <div class="field"><label for="task-status">Status</label><select id="task-status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+
+        <h2>Add a task</h2>
+
+        <form id="task-form">
+
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label for="task-title">Task title</label>
+                    <input
+                        type="text"
+                        id="task-title"
+                        placeholder="e.g. Create dashboard layout"
+                        required
+                    >
+                </div>
+
+                <div class="field full">
+                    <label for="task-description">Description</label>
+                    <textarea
+                        id="task-description"
+                        placeholder="Add a short description"
+                    ></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="task-assignee">Assigned to</label>
+                    <select id="task-assignee" required>
+                        <option value="">Select member</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="task-status">Status</label>
+                    <select id="task-status">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Add task</button>
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- All Tasks -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <h2>All tasks</h2>
         </div>
-        <div class="form-actions"><button type="submit" id="task-submit">Add task</button><button type="button" id="task-cancel" class="secondary" hidden>Cancel</button></div>
-      </form>
+
+        <div id="all-tasks" class="task-list">
+
+            <p class="empty-state">No tasks available.</p>
+
+        </div>
+
     </section>
-    <section class="panel" style="margin-top:18px">
-      <div class="section-heading"><h2>All tasks</h2></div>
-      <div id="task-list" class="task-list"><p class="empty-state">No tasks added yet.</p></div>
-    </section>
-  </main>
-  <footer class="container footer">Task data is saved in this browser only.</footer>
-  <script src="../js/tasks.js"></script>
-  <script src="../js/task-operations.js"></script>
-  <script>
-    const form = document.getElementById("task-form");
-    const list = document.getElementById("task-list");
-    const submitBtn = document.getElementById("task-submit");
-    const cancelBtn = document.getElementById("task-cancel");
-    let editingId = null;
 
-    function startEdit(task) {
-      editingId = task.id;
-      document.getElementById("task-title").value = task.title;
-      document.getElementById("task-description").value = task.description;
-      document.getElementById("task-assignee").value = task.assignee;
-      document.getElementById("task-status").value = task.status;
-      submitBtn.textContent = "Save changes";
-      cancelBtn.hidden = false;
-      form.scrollIntoView({ behavior: "smooth" });
-      document.getElementById("task-title").focus();
-    }
+</main>
 
-    function cancelEdit() {
-      editingId = null;
-      form.reset();
-      submitBtn.textContent = "Add task";
-      cancelBtn.hidden = true;
-    }
-    cancelBtn.addEventListener("click", cancelEdit);
+<footer class="container footer">
+    Task data is saved in this browser only.
+</footer>
 
-    function renderTasks() {
-      const tasks = getTasks();
-      list.innerHTML = "";
-      if (!tasks.length) {
-        const empty = document.createElement("p");
-        empty.className = "empty-state";
-        empty.textContent = "No tasks added yet.";
-        list.append(empty);
+
+<script src="../js/members.js"></script>
+<script src="../js/tasks.js"></script>
+<script>
+const form = document.getElementById("task-form");
+const list = document.getElementById("all-tasks");
+const assignee = document.getElementById("task-assignee");
+
+TEAM_MEMBERS.forEach(member => {
+    assignee.add(new Option(member.name, member.id));
+});
+
+function renderTasks() {
+    const tasks = getTasks();
+    list.innerHTML = "";
+
+    if (!tasks.length) {
+        list.innerHTML = '<p class="empty-state">No tasks available.</p>';
         return;
-      }
-      tasks.forEach(task => {
+    }
+
+    tasks.forEach(task => {
         const row = document.createElement("article");
         row.className = "task-row";
-        const details = document.createElement("div");
+
+        const info = document.createElement("div");
+        info.className = "task-info";
         const title = document.createElement("h3");
-        const desc = document.createElement("p");
+        const description = document.createElement("p");
+        const member = TEAM_MEMBERS.find(m => m.id === task.assignee);
         title.textContent = task.title;
-        desc.textContent = `${task.assignee} · ${task.description}`;
-        details.append(title, desc);
+        description.textContent =
+            (member ? member.name : task.assignee) + " · " +
+            (task.description || "No description");
+        info.append(title, description);
 
         const actions = document.createElement("div");
         actions.className = "task-actions";
 
-        const statusSelect = document.createElement("select");
-        statusSelect.className = "status-select";
-        ["Pending", "In Progress", "Completed"].forEach(option => {
-          const opt = document.createElement("option");
-          opt.textContent = option;
-          opt.selected = option === task.status;
-          statusSelect.append(opt);
+        const status = document.createElement("select");
+        status.className = "status-select";
+        ["Pending", "In Progress", "Completed"].forEach(value => {
+            status.add(new Option(value, value));
         });
-        statusSelect.addEventListener("change", () => {
-          changeTaskStatus(task.id, statusSelect.value);
-          renderTasks();
+        status.value = task.status;
+        status.addEventListener("change", () => {
+            updateTask(task.id, { status: status.value });
+            renderTasks();
         });
 
-        const editBtn = document.createElement("button");
-        editBtn.type = "button";
-        editBtn.className = "btn-edit";
-        editBtn.textContent = "Edit";
-        editBtn.addEventListener("click", () => startEdit(task));
+        const edit = document.createElement("a");
+        edit.className = "button edit-button";
+        edit.href = "edit-task.html?id=" + encodeURIComponent(task.id);
+        edit.textContent = "Edit";
 
-        const deleteBtn = document.createElement("button");
-        deleteBtn.type = "button";
-        deleteBtn.className = "btn-delete";
-        deleteBtn.textContent = "Delete";
-        deleteBtn.addEventListener("click", () => {
-          if (editingId === task.id) cancelEdit();
-          removeTask(task.id);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn-delete";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", () => {
+            if (confirm(`Delete "${task.title}"?`)) {
+                deleteTask(task.id);
+                renderTasks();
+            }
         });
 
-        actions.append(statusSelect, editBtn, deleteBtn);
-        row.append(details, actions);
-        list.append(row);
-      });
+        actions.append(status, edit, remove);
+        row.append(info, actions);
+        list.appendChild(row);
+    });
+}
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    const title = document.getElementById("task-title").value.trim();
+
+    if (!title || !assignee.value) {
+        alert("Please enter a title and select a member.");
+        return;
     }
 
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      const title = document.getElementById("task-title").value.trim();
-      if (!title) return;
-      const data = {
+    createTask({
         title,
         description: document.getElementById("task-description").value.trim(),
-        assignee: document.getElementById("task-assignee").value,
+        assignee: assignee.value,
         status: document.getElementById("task-status").value
-      };
-      if (editingId) {
-        updateTask(editingId, data);
-        cancelEdit();
-      } else {
-        createTask(data);
-        form.reset();
-      }
-      renderTasks();
     });
-
+    form.reset();
     renderTasks();
-  </script>
+});
+
+window.addEventListener("storage", event => {
+    if (event.key === TASKS_STORAGE_KEY) renderTasks();
+});
+
+renderTasks();
+</script>
+
 </body>
 </html>
