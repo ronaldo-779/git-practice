@@ -2,12 +2,15 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Edit Task | Team Task Manager</title>
 
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/task-comments.css">
+
     <link rel="stylesheet" href="../css/priority.css">
 </head>
 
@@ -46,22 +49,6 @@
 
     </div>
 
-<div class="form-actions">
-
-    <button type="submit">
-        Save Changes
-    </button>
-
-    <button type="button" id="delete-task-button" class="danger-button">
-        Delete Task
-    </button>
-
-    <a href="tasks.html" class="button secondary">
-        Cancel
-    </a>
-
-</div>
-
 
     <section class="panel">
 
@@ -73,7 +60,9 @@
 
                 <div class="field full">
 
-                    <label for="edit-title">Task Title</label>
+                    <label for="edit-title">
+                        Task Title
+                    </label>
 
                     <input
                         type="text"
@@ -86,7 +75,9 @@
 
                 <div class="field full">
 
-                    <label for="edit-description">Description</label>
+                    <label for="edit-description">
+                        Description
+                    </label>
 
                     <textarea
                         id="edit-description"
@@ -102,7 +93,11 @@
                     </label>
 
                     <select id="edit-assignee" required>
-                        <option value="">Select Member</option>
+
+                        <option value="">
+                            Select Member
+                        </option>
+
                     </select>
 
                 </div>
@@ -110,7 +105,9 @@
 
                 <div class="field">
 
-                    <label for="edit-status">Task Status</label>
+                    <label for="edit-status">
+                        Task Status
+                    </label>
 
                     <select id="edit-status">
 
@@ -146,6 +143,14 @@
                     Save Changes
                 </button>
 
+                <button
+                    type="button"
+                    id="delete-task-button"
+                    class="danger-button"
+                >
+                    Delete Task
+                </button>
+
                 <a href="tasks.html" class="button secondary">
                     Cancel
                 </a>
@@ -160,14 +165,27 @@
 
 
 <footer class="container footer">
+
     Team Task Manager · Edit Task
+
 </footer>
 
 
+<!-- JavaScript Files -->
+
 <script src="../js/members.js"></script>
 <script src="../js/tasks.js"></script>
+<<<<<<< HEAD
+<script src="../js/task-comments.js"></script>
+<script src="../js/task-edit.js"></script>
+
+</body>
+
+</html>
+=======
 <script src="../js/priority.js"></script>
 <script src="../js/task-edit.js"></script>
 
 </body>
 </html>
+>>>>>>> origin/feature/task-priority-jimmy

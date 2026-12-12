@@ -66,10 +66,14 @@ function renderTasks() {
             encodeURIComponent(task.id);
         editButton.textContent = "Edit";
 
-        actions.append(status, editButton);
+        actions.append(status, edit, remove);
+
         row.append(info, actions);
 
-        allTasksContainer.appendChild(row);
+// Display comments belonging to this task
+        renderTaskComments(task.id, row);
+
+        list.appendChild(row);
     });
 }
 
