@@ -3,30 +3,49 @@ const TASKS_STORAGE_KEY = "teamTaskManager.tasks";
 
 // Get all tasks
 function getTasks() {
+
     try {
-        return JSON.parse(
-            localStorage.getItem(TASKS_STORAGE_KEY)
-        ) || [];
+
+        const savedTasks = localStorage.getItem(TASKS_STORAGE_KEY);
+
+        return savedTasks ? JSON.parse(savedTasks) : [];
+
     } catch (error) {
+
         console.error("Could not read saved tasks:", error);
+
         return [];
     }
 }
 
 // Save tasks
 function saveTasks(tasks) {
-    localStorage.setItem(
-        TASKS_STORAGE_KEY,
-        JSON.stringify(tasks)
-    );
+
+    try {
+
+        localStorage.setItem(
+            TASKS_STORAGE_KEY,
+            JSON.stringify(tasks)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Could not save tasks:", error);
+
+        return false;
+    }
 }
 
-// Create task
+// Create a new task
 function createTask(task) {
+
     const tasks = getTasks();
 
-    tasks.push({
-        id: crypto.randomUUID
+    const newTask = {
+
+        id: window.crypto && crypto.randomUUID
             ? crypto.randomUUID()
             : String(Date.now()),
 
@@ -35,27 +54,62 @@ function createTask(task) {
         assignee: task.assignee || "Unassigned",
         status: task.status || "Pending",
         createdAt: new Date().toISOString()
-    });
 
-    saveTasks(tasks);
+    };
+
+    tasks.push(newTask);
+
+    if (!saveTasks(tasks)) {
+        return false;
+    }
+
+    return true;
 }
 
-// Update task
+// Update an existing task
 function updateTask(id, updates) {
-    const tasks = getTasks().map(task =>
+
+    const tasks = getTasks();
+
+    const updatedTasks = tasks.map(task =>
         task.id === id
             ? { ...task, ...updates }
             : task
     );
 
-    saveTasks(tasks);
+    return saveTasks(updatedTasks);
 }
 
-// Delete task
+// Delete task and its associated comments
 function deleteTask(id) {
-    const tasks = getTasks().filter(
+
+    const tasks = getTasks();
+
+    const updatedTasks = tasks.filter(
         task => task.id !== id
     );
 
-    saveTasks(tasks);
+    if (updatedTasks.length === tasks.length) {
+        return false;
+    }
+
+    // Save updated tasks
+    if (!saveTasks(updatedTasks)) {
+        return false;
+    }
+
+    // Remove all comments belonging to this task
+    if (typeof deleteCommentsByTaskId === "function") {
+
+        if (!deleteCommentsByTaskId(id)) {
+
+            console.error(
+                "Task deleted, but associated comments could not be removed."
+            );
+
+            return false;
+        }
+    }
+
+    return true;
 }

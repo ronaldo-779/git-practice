@@ -1,23 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Tasks | Team Task Manager</title>
+
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/task-comments.css">
 </head>
 
 <body>
 
 <header class="site-header">
     <div class="container header-inner">
-        <a class="brand" href="../index.html">Team Task Manager</a>
+
+        <a class="brand" href="../index.html">
+            Team Task Manager
+        </a>
 
         <nav>
             <a href="../index.html">Dashboard</a>
             <a href="tasks.html">Tasks</a>
             <a href="members.html">Members</a>
         </nav>
+
     </div>
 </header>
 
@@ -30,7 +39,6 @@
     </div>
 
     <!-- Add Task Form -->
-
     <section class="panel">
 
         <h2>Add a task</h2>
@@ -83,9 +91,7 @@
 
     </section>
 
-
     <!-- All Tasks -->
-
     <section class="panel">
 
         <div class="section-heading">
@@ -93,9 +99,7 @@
         </div>
 
         <div id="all-tasks" class="task-list">
-
             <p class="empty-state">No tasks available.</p>
-
         </div>
 
     </section>
@@ -106,102 +110,187 @@
     Task data is saved in this browser only.
 </footer>
 
-
+<!-- JavaScript Files -->
 <script src="../js/members.js"></script>
 <script src="../js/tasks.js"></script>
+<script src="../js/task-comments.js"></script>
+
 <script>
+
+// HTML Elements
 const form = document.getElementById("task-form");
 const list = document.getElementById("all-tasks");
 const assignee = document.getElementById("task-assignee");
 
+// Load Team Members
 TEAM_MEMBERS.forEach(member => {
     assignee.add(new Option(member.name, member.id));
 });
 
+// Display All Tasks
 function renderTasks() {
+
     const tasks = getTasks();
+
     list.innerHTML = "";
 
     if (!tasks.length) {
-        list.innerHTML = '<p class="empty-state">No tasks available.</p>';
+        list.innerHTML =
+            '<p class="empty-state">No tasks available.</p>';
         return;
     }
 
     tasks.forEach(task => {
+
+        // Main task row
         const row = document.createElement("article");
         row.className = "task-row";
 
+        // Task information
         const info = document.createElement("div");
         info.className = "task-info";
+
         const title = document.createElement("h3");
-        const description = document.createElement("p");
-        const member = TEAM_MEMBERS.find(m => m.id === task.assignee);
         title.textContent = task.title;
+
+        const description = document.createElement("p");
+
+        const member = TEAM_MEMBERS.find(
+            m => m.id === task.assignee
+        );
+
         description.textContent =
-            (member ? member.name : task.assignee) + " · " +
+            (member ? member.name : task.assignee) +
+            " · " +
             (task.description || "No description");
+
         info.append(title, description);
 
+        // Task actions
         const actions = document.createElement("div");
         actions.className = "task-actions";
 
+        // Status dropdown
         const status = document.createElement("select");
         status.className = "status-select";
+
         ["Pending", "In Progress", "Completed"].forEach(value => {
             status.add(new Option(value, value));
         });
-        status.value = task.status;
+
+        status.value = task.status || "Pending";
+
         status.addEventListener("change", () => {
-            updateTask(task.id, { status: status.value });
-            renderTasks();
+
+            if (updateTask(task.id, { status: status.value })) {
+                renderTasks();
+            } else {
+                alert("Unable to update task status.");
+            }
+
         });
 
+        // Edit task button
         const edit = document.createElement("a");
         edit.className = "button edit-button";
-        edit.href = "edit-task.html?id=" + encodeURIComponent(task.id);
+        edit.href =
+            "edit-task.html?id=" +
+            encodeURIComponent(task.id);
         edit.textContent = "Edit";
 
+        // Delete task button
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "btn-delete";
         remove.textContent = "Delete";
+
         remove.addEventListener("click", () => {
+
             if (confirm(`Delete "${task.title}"?`)) {
-                deleteTask(task.id);
-                renderTasks();
+
+                if (deleteTask(task.id)) {
+                    alert("Task and its comments deleted successfully!");
+                    renderTasks();
+                } else {
+                    alert("Unable to delete task. Please try again.");
+                }
+
             }
+
         });
 
         actions.append(status, edit, remove);
+
+        // Append task information and actions
         row.append(info, actions);
+
+        // Display comments below the task information
+        renderTaskComments(task.id, row);
+
+        // Add task row to the page
         list.appendChild(row);
+
     });
+
 }
 
+// Add New Task
 form.addEventListener("submit", event => {
+
     event.preventDefault();
-    const title = document.getElementById("task-title").value.trim();
+
+    const title = document
+        .getElementById("task-title")
+        .value
+        .trim();
 
     if (!title || !assignee.value) {
         alert("Please enter a title and select a member.");
         return;
     }
 
-    createTask({
-        title,
-        description: document.getElementById("task-description").value.trim(),
+    const taskCreated = createTask({
+
+        title: title,
+
+        description: document
+            .getElementById("task-description")
+            .value
+            .trim(),
+
         assignee: assignee.value,
-        status: document.getElementById("task-status").value
+
+        status: document
+            .getElementById("task-status")
+            .value
+
     });
-    form.reset();
-    renderTasks();
+
+    if (taskCreated) {
+        alert("Task added successfully!");
+        form.reset();
+        renderTasks();
+    } else {
+        alert("Unable to save task. Please try again.");
+    }
+
 });
 
+// Update page when another browser tab changes data
 window.addEventListener("storage", event => {
-    if (event.key === TASKS_STORAGE_KEY) renderTasks();
+
+    if (
+        event.key === TASKS_STORAGE_KEY ||
+        event.key === COMMENTS_STORAGE_KEY
+    ) {
+        renderTasks();
+    }
+
 });
 
+// Initial display
 renderTasks();
+
 </script>
 
 </body>
