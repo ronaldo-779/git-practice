@@ -52,80 +52,26 @@ button.secondary { background: #e9edf5; color: #344054; }
 }
 
 /* Task Edit and Management */
+.task-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.task-actions .status-select { width: auto; padding: 8px 10px; }
+.task-actions button { padding: 8px 14px; }
+.edit-button { margin-top: 0; padding: 8px 15px; font-size: 13px; }
+.button.secondary, .btn-edit { background: #e9edf5; color: #344054; }
+.task-info { flex: 1; min-width: 0; }
+.task-info h3, .task-info p { overflow-wrap: anywhere; }
+#edit-task-form, #task-form { margin-top: 18px; }
+#edit-task-form .form-grid, #task-form .form-grid { margin-bottom: 15px; }
 
-.task-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
+/* Delete Task Buttons */
+.danger-button { display: inline-block; border: none; border-radius: 8px; background: #dc2626; color: white; padding: 11px 16px; font-weight: 700; cursor: pointer; }
+.danger-button:hover { background: #b91c1c; }
+.btn-delete { background: #fde8e6; color: #b42318; }
+.btn-delete:hover { background: #fbd5d1; }
+.form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.form-actions [hidden] { display: none; }
 
-.edit-button {
-    margin-top: 0;
-    padding: 8px 15px;
-    font-size: 13px;
-}
-
-.button.secondary {
-    background: #e9edf5;
-    color: #344054;
-}
-
-.task-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.task-info h3 {
-    overflow-wrap: anywhere;
-}
-
-.task-info p {
-    overflow-wrap: anywhere;
-}
-
-#edit-task-form,
-#task-form {
-    margin-top: 18px;
-}
-
-#edit-task-form .form-grid,
-#task-form .form-grid {
-    margin-bottom: 15px;
-}
-
+/* Mobile: keep this after the .task-actions rules */
 @media (max-width: 600px) {
-    .task-row {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .task-actions {
-        width: 100%;
-        justify-content: space-between;
-    }
-}
-
-/* Delete Task Button */
-
-.danger-button {
-    display: inline-block;
-    border: none;
-    border-radius: 8px;
-    background: #dc2626;
-    color: white;
-    padding: 11px 16px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.danger-button:hover {
-    background: #b91c1c;
-}
-
-.form-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+  .task-row { align-items: flex-start; flex-direction: column; }
+  .task-actions { width: 100%; justify-content: space-between; }
 }

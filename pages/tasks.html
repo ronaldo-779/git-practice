@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -110,7 +109,100 @@
 
 <script src="../js/members.js"></script>
 <script src="../js/tasks.js"></script>
-<script src="../js/task-operations.js"></script>
+<script>
+const form = document.getElementById("task-form");
+const list = document.getElementById("all-tasks");
+const assignee = document.getElementById("task-assignee");
+
+TEAM_MEMBERS.forEach(member => {
+    assignee.add(new Option(member.name, member.id));
+});
+
+function renderTasks() {
+    const tasks = getTasks();
+    list.innerHTML = "";
+
+    if (!tasks.length) {
+        list.innerHTML = '<p class="empty-state">No tasks available.</p>';
+        return;
+    }
+
+    tasks.forEach(task => {
+        const row = document.createElement("article");
+        row.className = "task-row";
+
+        const info = document.createElement("div");
+        info.className = "task-info";
+        const title = document.createElement("h3");
+        const description = document.createElement("p");
+        const member = TEAM_MEMBERS.find(m => m.id === task.assignee);
+        title.textContent = task.title;
+        description.textContent =
+            (member ? member.name : task.assignee) + " · " +
+            (task.description || "No description");
+        info.append(title, description);
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const status = document.createElement("select");
+        status.className = "status-select";
+        ["Pending", "In Progress", "Completed"].forEach(value => {
+            status.add(new Option(value, value));
+        });
+        status.value = task.status;
+        status.addEventListener("change", () => {
+            updateTask(task.id, { status: status.value });
+            renderTasks();
+        });
+
+        const edit = document.createElement("a");
+        edit.className = "button edit-button";
+        edit.href = "edit-task.html?id=" + encodeURIComponent(task.id);
+        edit.textContent = "Edit";
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn-delete";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", () => {
+            if (confirm(`Delete "${task.title}"?`)) {
+                deleteTask(task.id);
+                renderTasks();
+            }
+        });
+
+        actions.append(status, edit, remove);
+        row.append(info, actions);
+        list.appendChild(row);
+    });
+}
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    const title = document.getElementById("task-title").value.trim();
+
+    if (!title || !assignee.value) {
+        alert("Please enter a title and select a member.");
+        return;
+    }
+
+    createTask({
+        title,
+        description: document.getElementById("task-description").value.trim(),
+        assignee: assignee.value,
+        status: document.getElementById("task-status").value
+    });
+    form.reset();
+    renderTasks();
+});
+
+window.addEventListener("storage", event => {
+    if (event.key === TASKS_STORAGE_KEY) renderTasks();
+});
+
+renderTasks();
+</script>
 
 </body>
 </html>
