@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tasks | Team Task Manager</title>
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/priority.css">
 </head>
 
 <body>
@@ -73,6 +74,15 @@
                     </select>
                 </div>
 
+                <div class="field">
+                    <label for="priority-select">Priority</label>
+                    <select id="priority-select">
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
             </div>
 
             <div class="form-actions">
@@ -90,6 +100,19 @@
 
         <div class="section-heading">
             <h2>All tasks</h2>
+            <div class="priority-controls">
+                <select id="priority-filter" aria-label="Filter by priority">
+                    <option value="All">All priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+                <select id="priority-sort" aria-label="Sort by priority">
+                    <option value="none">Newest last</option>
+                    <option value="high">High first</option>
+                    <option value="low">Low first</option>
+                </select>
+            </div>
         </div>
 
         <div id="all-tasks" class="task-list">
@@ -109,6 +132,7 @@
 
 <script src="../js/members.js"></script>
 <script src="../js/tasks.js"></script>
+<script src="../js/priority.js"></script>
 <script>
 const form = document.getElementById("task-form");
 const list = document.getElementById("all-tasks");
@@ -119,11 +143,11 @@ TEAM_MEMBERS.forEach(member => {
 });
 
 function renderTasks() {
-    const tasks = getTasks();
+    const tasks = applyPriorityView(getTasks());
     list.innerHTML = "";
 
     if (!tasks.length) {
-        list.innerHTML = '<p class="empty-state">No tasks available.</p>';
+        list.innerHTML = '<p class="empty-state">No tasks to show.</p>';
         return;
     }
 
@@ -169,10 +193,11 @@ function renderTasks() {
             if (confirm(`Delete "${task.title}"?`)) {
                 deleteTask(task.id);
                 renderTasks();
+                alert("Task deleted successfully!");
             }
         });
 
-        actions.append(status, edit, remove);
+        actions.append(createPriorityBadge(task), status, edit, remove);
         row.append(info, actions);
         list.appendChild(row);
     });
@@ -191,10 +216,16 @@ form.addEventListener("submit", event => {
         title,
         description: document.getElementById("task-description").value.trim(),
         assignee: assignee.value,
-        status: document.getElementById("task-status").value
+        status: document.getElementById("task-status").value,
+        priority: document.getElementById("priority-select").value
     });
     form.reset();
     renderTasks();
+    alert("Task added successfully!");
+});
+
+["priority-filter", "priority-sort"].forEach(id => {
+    document.getElementById(id).addEventListener("change", renderTasks);
 });
 
 window.addEventListener("storage", event => {

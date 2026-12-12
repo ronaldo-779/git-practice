@@ -1,4 +1,3 @@
-
 const params = new URLSearchParams(window.location.search);
 
 const taskId = params.get("id");
@@ -53,6 +52,7 @@ function loadTaskDetails() {
         : "";
 
     statusInput.value = task.status || "Pending";
+    document.getElementById("priority-select").value = getPriority(task);
 
     return true;
 }
@@ -79,7 +79,8 @@ editForm.addEventListener("submit", function(event) {
         title: title,
         description: descriptionInput.value.trim(),
         assignee: assigneeInput.value,
-        status: statusInput.value
+        status: statusInput.value,
+        priority: document.getElementById("priority-select").value
     });
 
     alert("Task updated successfully!");
