@@ -1,4 +1,3 @@
-
 const TASKS_STORAGE_KEY = "teamTaskManager.tasks";
 
 // Get all tasks
@@ -53,6 +52,7 @@ function createTask(task) {
         description: task.description || "",
         assignee: task.assignee || "Unassigned",
         status: task.status || "Pending",
+        priority: task.priority || "Medium",
         createdAt: new Date().toISOString()
 
     };

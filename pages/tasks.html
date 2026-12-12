@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/task-comments.css">
+    <link rel="stylesheet" href="../css/priority.css">
 </head>
 
 <body>
@@ -81,6 +82,15 @@
                     </select>
                 </div>
 
+                <div class="field">
+                    <label for="priority-select">Priority</label>
+                    <select id="priority-select">
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
             </div>
 
             <div class="form-actions">
@@ -96,6 +106,23 @@
 
         <div class="section-heading">
             <h2>All tasks</h2>
+
+            <div class="priority-controls">
+
+                <select id="priority-filter" aria-label="Filter by priority">
+                    <option value="All">All priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <select id="priority-sort" aria-label="Sort by priority">
+                    <option value="none">Newest last</option>
+                    <option value="high">High first</option>
+                    <option value="low">Low first</option>
+                </select>
+
+            </div>
         </div>
 
         <div id="all-tasks" class="task-list">
@@ -114,6 +141,7 @@
 <script src="../js/members.js"></script>
 <script src="../js/tasks.js"></script>
 <script src="../js/task-comments.js"></script>
+<script src="../js/priority.js"></script>
 
 <script>
 
@@ -130,7 +158,8 @@ TEAM_MEMBERS.forEach(member => {
 // Display All Tasks
 function renderTasks() {
 
-    const tasks = getTasks();
+    // Apply priority filtering and sorting
+    const tasks = applyPriorityView(getTasks());
 
     list.innerHTML = "";
 
@@ -219,9 +248,14 @@ function renderTasks() {
 
         });
 
-        actions.append(status, edit, remove);
+        // Priority badge + task actions
+        actions.append(
+            createPriorityBadge(task),
+            status,
+            edit,
+            remove
+        );
 
-        // Append task information and actions
         row.append(info, actions);
 
         // Display comments below the task information
@@ -262,6 +296,10 @@ form.addEventListener("submit", event => {
 
         status: document
             .getElementById("task-status")
+            .value,
+
+        priority: document
+            .getElementById("priority-select")
             .value
 
     });
@@ -273,6 +311,16 @@ form.addEventListener("submit", event => {
     } else {
         alert("Unable to save task. Please try again.");
     }
+
+});
+
+// Priority filter and sorting
+["priority-filter", "priority-sort"].forEach(id => {
+
+    document.getElementById(id).addEventListener(
+        "change",
+        renderTasks
+    );
 
 });
 
