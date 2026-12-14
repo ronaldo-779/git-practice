@@ -16,6 +16,8 @@ function renderDashboard() {
   setText("progress-count", tasks.filter(t => t.status === "In Progress").length);
   setText("completed-count", tasks.filter(t => t.status === "Completed").length);
 
+  showPriorityCounts(tasks);
+
   const recent = document.getElementById("recent-tasks");
   if (!recent) return;
 

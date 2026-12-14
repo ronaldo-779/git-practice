@@ -1,0 +1,157 @@
+
+/* =================================
+   TASK COMMENTS SECTION
+================================= */
+
+.task-comments {
+    width: 100%;
+    margin-top: 18px;
+    padding: 18px;
+    background: #f8faff;
+    border: 1px solid #e4e9f1;
+    border-radius: 12px;
+}
+
+.task-comments h4 {
+    margin: 0 0 15px;
+    font-size: 16px;
+    color: #182230;
+}
+
+/* Comments List */
+
+.comments-list {
+    display: grid;
+    gap: 12px;
+}
+
+.comments-empty {
+    color: #667085;
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+/* Individual Comment */
+
+.comment-item {
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #e7ebf2;
+    border-radius: 9px;
+}
+
+/* Comment Header */
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.comment-header strong {
+    color: #2457c5;
+    font-size: 13px;
+}
+
+.comment-header span {
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+/* Comment Content */
+
+.comment-text {
+    margin: 0 0 12px;
+    color: #344054;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* Comment Action Buttons */
+
+.comment-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.comment-actions button {
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.comment-actions .comment-edit {
+    background: #e9edf5;
+    color: #344054;
+}
+
+.comment-actions .comment-edit:hover {
+    background: #dce2ed;
+}
+
+.comment-actions .comment-delete {
+    background: #fde8e6;
+    color: #b42318;
+}
+
+.comment-actions .comment-delete:hover {
+    background: #fbd5d1;
+}
+
+/* Add Comment Form */
+
+.comment-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.comment-form textarea {
+    width: 100%;
+    min-height: 70px;
+    padding: 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.comment-form textarea:focus {
+    outline: none;
+    border-color: #2457c5;
+    box-shadow: 0 0 0 3px rgba(36, 87, 197, 0.1);
+}
+
+.comment-form button {
+    justify-self: start;
+    padding: 9px 15px;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .task-comments {
+        padding: 12px;
+    }
+
+    .comment-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .comment-form button {
+        width: 100%;
+    }
+
+    .comment-actions button {
+        flex: 1;
+    }
+}

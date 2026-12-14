@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Team Task Manager</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/priority.css">
+  <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
   <header class="site-header">
@@ -33,6 +35,12 @@
       <article class="stat-card"><span>Completed</span><strong id="completed-count">0</strong></article>
     </section>
 
+    <section class="priority-stats" aria-label="Priority summary">
+      <article class="stat-card"><span>High priority</span><strong id="high-count">0</strong></article>
+      <article class="stat-card"><span>Medium priority</span><strong id="medium-count">0</strong></article>
+      <article class="stat-card"><span>Low priority</span><strong id="low-count">0</strong></article>
+    </section>
+
     <section class="panel">
       <div class="section-heading">
         <div><p class="eyebrow">OVERVIEW</p><h2>Recent tasks</h2></div>
@@ -46,6 +54,7 @@
 
   <footer class="container footer">Git & GitHub team practice project · Frontend starter</footer>
   <script src="js/tasks.js"></script>
+  <script src="js/priority.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
