@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Tasks | Team Task Manager</title>
+
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
@@ -11,13 +14,18 @@
 
 <header class="site-header">
     <div class="container header-inner">
-        <a class="brand" href="../index.html">Team Task Manager</a>
+
+        <a class="brand" href="../index.html">
+            Team Task Manager
+        </a>
 
         <nav>
             <a href="../index.html">Dashboard</a>
             <a href="tasks.html">Tasks</a>
             <a href="members.html">Members</a>
+            <a href="categories.html">Categories</a>
         </nav>
+
     </div>
 </header>
 
@@ -30,7 +38,6 @@
     </div>
 
     <!-- Add Task Form -->
-
     <section class="panel">
 
         <h2>Add a task</h2>
@@ -41,6 +48,7 @@
 
                 <div class="field full">
                     <label for="task-title">Task title</label>
+
                     <input
                         type="text"
                         id="task-title"
@@ -51,6 +59,7 @@
 
                 <div class="field full">
                     <label for="task-description">Description</label>
+
                     <textarea
                         id="task-description"
                         placeholder="Add a short description"
@@ -59,13 +68,23 @@
 
                 <div class="field">
                     <label for="task-assignee">Assigned to</label>
+
                     <select id="task-assignee" required>
                         <option value="">Select member</option>
                     </select>
                 </div>
 
                 <div class="field">
+                    <label for="task-category">Category</label>
+
+                    <select id="task-category" required>
+                        <option value="">Select category</option>
+                    </select>
+                </div>
+
+                <div class="field">
                     <label for="task-status">Status</label>
+
                     <select id="task-status">
                         <option value="Pending">Pending</option>
                         <option value="In Progress">In Progress</option>
@@ -83,19 +102,24 @@
 
     </section>
 
-
     <!-- All Tasks -->
-
     <section class="panel">
 
         <div class="section-heading">
             <h2>All tasks</h2>
         </div>
 
+        <!-- Category Filter -->
+        <div class="field">
+            <label for="category-filter">Filter by category</label>
+
+            <select id="category-filter">
+                <option value="all">All categories</option>
+            </select>
+        </div>
+
         <div id="all-tasks" class="task-list">
-
             <p class="empty-state">No tasks available.</p>
-
         </div>
 
     </section>
@@ -106,65 +130,187 @@
     Task data is saved in this browser only.
 </footer>
 
-
+<!-- JavaScript files -->
 <script src="../js/members.js"></script>
 <script src="../js/tasks.js"></script>
+<script src="../js/categories.js"></script>
+
 <script>
+/* =========================================
+   ELEMENT REFERENCES
+========================================= */
+
 const form = document.getElementById("task-form");
 const list = document.getElementById("all-tasks");
+
 const assignee = document.getElementById("task-assignee");
+const categorySelect = document.getElementById("task-category");
+const categoryFilter = document.getElementById("category-filter");
+
+/* =========================================
+   1. POPULATE TEAM MEMBERS
+========================================= */
 
 TEAM_MEMBERS.forEach(member => {
-    assignee.add(new Option(member.name, member.id));
+    assignee.add(
+        new Option(member.name, member.id)
+    );
 });
 
+/* =========================================
+   2. POPULATE CATEGORY DROPDOWN
+========================================= */
+
+function populateCategorySelect() {
+    const selectedCategory = categorySelect.value;
+
+    categorySelect.innerHTML =
+        '<option value="">Select category</option>';
+
+    getCategories().forEach(category => {
+        categorySelect.add(
+            new Option(category.name, category.id)
+        );
+    });
+
+    // Preserve selection if it still exists
+    if (
+        getCategories().some(category =>
+            category.id === selectedCategory
+        )
+    ) {
+        categorySelect.value = selectedCategory;
+    }
+}
+
+/* =========================================
+   3. POPULATE CATEGORY FILTER
+========================================= */
+
+function populateCategoryFilter() {
+    const selectedCategory = categoryFilter.value || "all";
+
+    categoryFilter.innerHTML =
+        '<option value="all">All categories</option>';
+
+    getCategories().forEach(category => {
+        categoryFilter.add(
+            new Option(category.name, category.id)
+        );
+    });
+
+    const categoryExists = getCategories().some(category =>
+        category.id === selectedCategory
+    );
+
+    categoryFilter.value = categoryExists
+        ? selectedCategory
+        : "all";
+}
+
+/* =========================================
+   4. DISPLAY TASKS
+========================================= */
+
 function renderTasks() {
-    const tasks = getTasks();
+    const allTasks = getTasks();
+
+    const selectedCategory = categoryFilter.value;
+
+    // Filter tasks by selected category
+    const tasks = selectedCategory === "all"
+        ? allTasks
+        : allTasks.filter(task =>
+            task.categoryId === selectedCategory
+        );
+
     list.innerHTML = "";
 
-    if (!tasks.length) {
-        list.innerHTML = '<p class="empty-state">No tasks available.</p>';
+    if (tasks.length === 0) {
+        const emptyMessage = document.createElement("p");
+
+        emptyMessage.className = "empty-state";
+
+        emptyMessage.textContent = allTasks.length === 0
+            ? "No tasks available."
+            : "No tasks found in this category.";
+
+        list.appendChild(emptyMessage);
+
         return;
     }
 
     tasks.forEach(task => {
+
+        // Task row
         const row = document.createElement("article");
         row.className = "task-row";
 
+        // Task information
         const info = document.createElement("div");
         info.className = "task-info";
+
         const title = document.createElement("h3");
         const description = document.createElement("p");
-        const member = TEAM_MEMBERS.find(m => m.id === task.assignee);
+
+        const member = TEAM_MEMBERS.find(
+            m => m.id === task.assignee
+        );
+
         title.textContent = task.title;
+
+        const memberName = member
+            ? member.name
+            : task.assignee;
+
         description.textContent =
-            (member ? member.name : task.assignee) + " · " +
-            (task.description || "No description");
+            memberName + " · " +
+            (task.description || "No description") + " · " +
+            "Category: " + getCategoryName(task.categoryId);
+
         info.append(title, description);
 
+        // Task actions
         const actions = document.createElement("div");
         actions.className = "task-actions";
 
+        // Status dropdown
         const status = document.createElement("select");
         status.className = "status-select";
+
         ["Pending", "In Progress", "Completed"].forEach(value => {
-            status.add(new Option(value, value));
+            status.add(
+                new Option(value, value)
+            );
         });
-        status.value = task.status;
+
+        status.value = task.status || "Pending";
+
         status.addEventListener("change", () => {
-            updateTask(task.id, { status: status.value });
+            updateTask(task.id, {
+                status: status.value
+            });
+
             renderTasks();
         });
 
+        // Edit button
         const edit = document.createElement("a");
+
         edit.className = "button edit-button";
-        edit.href = "edit-task.html?id=" + encodeURIComponent(task.id);
+
+        edit.href = "edit-task.html?id=" +
+            encodeURIComponent(task.id);
+
         edit.textContent = "Edit";
 
+        // Delete button
         const remove = document.createElement("button");
+
         remove.type = "button";
         remove.className = "btn-delete";
         remove.textContent = "Delete";
+
         remove.addEventListener("click", () => {
             if (confirm(`Delete "${task.title}"?`)) {
                 deleteTask(task.id);
@@ -173,35 +319,106 @@ function renderTasks() {
         });
 
         actions.append(status, edit, remove);
+
         row.append(info, actions);
+
         list.appendChild(row);
     });
 }
 
+/* =========================================
+   5. CREATE NEW TASK
+========================================= */
+
 form.addEventListener("submit", event => {
     event.preventDefault();
-    const title = document.getElementById("task-title").value.trim();
 
-    if (!title || !assignee.value) {
-        alert("Please enter a title and select a member.");
+    const title = document.getElementById("task-title")
+        .value.trim();
+
+    const description =
+        document.getElementById("task-description")
+            .value.trim();
+
+    const selectedAssignee = assignee.value;
+    const selectedCategory = categorySelect.value;
+
+    const status = document.getElementById("task-status").value;
+
+    if (
+        !title ||
+        !selectedAssignee ||
+        !selectedCategory
+    ) {
+        alert(
+            "Please enter a title, select a member and choose a category."
+        );
+
         return;
     }
 
-    createTask({
-        title,
-        description: document.getElementById("task-description").value.trim(),
-        assignee: assignee.value,
-        status: document.getElementById("task-status").value
+    // Confirm category still exists
+    const categoryExists = getCategories().some(category =>
+        category.id === selectedCategory
+    );
+
+    if (!categoryExists) {
+        alert("Selected category no longer exists. Please choose another.");
+        populateCategorySelect();
+        return;
+    }
+
+    const saved = createTask({
+        title: title,
+        description: description,
+        assignee: selectedAssignee,
+        status: status,
+        categoryId: selectedCategory
     });
+
+    if (!saved) {
+        alert("Could not save the task. Please try again.");
+        return;
+    }
+
     form.reset();
+
     renderTasks();
 });
 
-window.addEventListener("storage", event => {
-    if (event.key === TASKS_STORAGE_KEY) renderTasks();
+/* =========================================
+   6. FILTER TASKS
+========================================= */
+
+categoryFilter.addEventListener("change", () => {
+    renderTasks();
 });
 
+/* =========================================
+   7. LISTEN FOR CHANGES IN OTHER TABS
+========================================= */
+
+window.addEventListener("storage", event => {
+
+    if (
+        event.key === TASKS_STORAGE_KEY ||
+        event.key === "categories"
+    ) {
+        populateCategorySelect();
+        populateCategoryFilter();
+        renderTasks();
+    }
+
+});
+
+/* =========================================
+   8. INITIALIZE TASK PAGE
+========================================= */
+
+populateCategorySelect();
+populateCategoryFilter();
 renderTasks();
+
 </script>
 
 </body>

@@ -25,12 +25,12 @@
             <a href="../index.html">Dashboard</a>
             <a href="tasks.html">Tasks</a>
             <a href="members.html">Members</a>
+            <a href="categories.html">Categories</a>
         </nav>
 
     </div>
 
 </header>
-
 
 <main class="container">
 
@@ -46,23 +46,6 @@
 
     </div>
 
-<div class="form-actions">
-
-    <button type="submit">
-        Save Changes
-    </button>
-
-    <button type="button" id="delete-task-button" class="danger-button">
-        Delete Task
-    </button>
-
-    <a href="tasks.html" class="button secondary">
-        Cancel
-    </a>
-
-</div>
-
-
     <section class="panel">
 
         <h2>Task Details</h2>
@@ -71,6 +54,7 @@
 
             <div class="form-grid">
 
+                <!-- Task Title -->
                 <div class="field full">
 
                     <label for="edit-title">Task Title</label>
@@ -78,23 +62,25 @@
                     <input
                         type="text"
                         id="edit-title"
+                        placeholder="Enter task title"
                         required
                     >
 
                 </div>
 
-
+                <!-- Description -->
                 <div class="field full">
 
                     <label for="edit-description">Description</label>
 
                     <textarea
                         id="edit-description"
+                        placeholder="Enter task description"
                     ></textarea>
 
                 </div>
 
-
+                <!-- Assigned Member -->
                 <div class="field">
 
                     <label for="edit-assignee">
@@ -107,7 +93,20 @@
 
                 </div>
 
+                <!-- Category -->
+                <div class="field">
 
+                    <label for="edit-category">
+                        Category
+                    </label>
+
+                    <select id="edit-category" required>
+                        <option value="">Select Category</option>
+                    </select>
+
+                </div>
+
+                <!-- Status -->
                 <div class="field">
 
                     <label for="edit-status">Task Status</label>
@@ -130,11 +129,19 @@
 
             </div>
 
-
+            <!-- Form Actions -->
             <div class="form-actions">
 
                 <button type="submit">
                     Save Changes
+                </button>
+
+                <button
+                    type="button"
+                    id="delete-task-button"
+                    class="danger-button"
+                >
+                    Delete Task
                 </button>
 
                 <a href="tasks.html" class="button secondary">
@@ -149,15 +156,16 @@
 
 </main>
 
-
 <footer class="container footer">
     Team Task Manager · Edit Task
 </footer>
 
-
+<!-- JavaScript files -->
 <script src="../js/members.js"></script>
 <script src="../js/tasks.js"></script>
+<script src="../js/categories.js"></script>
 <script src="../js/task-edit.js"></script>
 
 </body>
+
 </html>

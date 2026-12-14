@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Categories</title>
+
+    <!-- Existing shared styles -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Category-specific styles -->
+    <link rel="stylesheet" href="../css/categories.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="../index.html" class="brand">
+                Team Task Manager
+            </a>
+
+            <nav>
+                <a href="../index.html">Dashboard</a>
+                <a href="tasks.html">Tasks</a>
+                <a href="members.html">Members</a>
+                <a href="categories.html">Categories</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Page heading -->
+        <section class="page-title">
+            <p class="eyebrow">TASK MANAGEMENT</p>
+            <h1>Task Categories</h1>
+            <p class="muted">
+                Organize your tasks using different categories.
+            </p>
+        </section>
+
+        <!-- Category form -->
+        <section class="panel">
+
+            <h2>Add New Category</h2>
+
+            <form id="category-form">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="category-name">
+                            Category Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="category-name"
+                            placeholder="Enter category name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="category-description">
+                            Description
+                        </label>
+
+                        <input
+                            type="text"
+                            id="category-description"
+                            placeholder="Enter description"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit">
+                        Add Category
+                    </button>
+
+                    <button type="reset" class="secondary">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="category-message"></p>
+
+        </section>
+
+        <!-- Category list -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Available Categories</h2>
+            </div>
+
+            <div id="category-list" class="category-list">
+
+                <!-- JavaScript will display categories here -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="container footer">
+        Team Task Manager
+    </footer>
+
+    <script src="../js/categories.js"></script>
+
+</body>
+</html>

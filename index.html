@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,46 +7,105 @@
   <title>Team Task Manager</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+
+  <!-- Navigation -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">Team Task Manager</a>
+
+      <a class="brand" href="index.html">
+        Team Task Manager
+      </a>
+
       <nav>
         <a href="index.html">Dashboard</a>
         <a href="pages/tasks.html">Tasks</a>
         <a href="pages/members.html">Members</a>
+        <a href="pages/categories.html">Categories</a>
       </nav>
+
     </div>
   </header>
 
+  <!-- Main Dashboard -->
   <main class="container">
+
     <section class="welcome">
       <p class="eyebrow">TEAM WORKSPACE</p>
+
       <h1>Manage your team's work</h1>
-      <p class="muted">Create tasks, track progress and keep everyone moving together.</p>
-      <a class="button" href="pages/tasks.html">View tasks</a>
+
+      <p class="muted">
+        Create tasks, track progress and keep everyone moving together.
+      </p>
+
+      <a class="button" href="pages/tasks.html">
+        View tasks
+      </a>
     </section>
 
+    <!-- Task Statistics -->
     <section class="stats-grid" aria-label="Task summary">
-      <article class="stat-card"><span>Total tasks</span><strong id="total-count">0</strong></article>
-      <article class="stat-card"><span>Pending</span><strong id="pending-count">0</strong></article>
-      <article class="stat-card"><span>In progress</span><strong id="progress-count">0</strong></article>
-      <article class="stat-card"><span>Completed</span><strong id="completed-count">0</strong></article>
+
+      <article class="stat-card">
+        <span>Total tasks</span>
+        <strong id="total-count">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Pending</span>
+        <strong id="pending-count">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>In progress</span>
+        <strong id="progress-count">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Completed</span>
+        <strong id="completed-count">0</strong>
+      </article>
+
     </section>
 
+    <!-- Recent Tasks -->
     <section class="panel">
+
       <div class="section-heading">
-        <div><p class="eyebrow">OVERVIEW</p><h2>Recent tasks</h2></div>
-        <a href="pages/tasks.html">See all tasks →</a>
+
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h2>Recent tasks</h2>
+        </div>
+
+        <a href="pages/tasks.html">
+          See all tasks →
+        </a>
+
       </div>
+
       <div id="recent-tasks" class="task-list">
-        <p class="empty-state">No tasks yet. Add your first task from the Tasks page.</p>
+
+        <p class="empty-state">
+          No tasks yet. Add your first task from the Tasks page.
+        </p>
+
       </div>
+
     </section>
+
   </main>
 
-  <footer class="container footer">Git & GitHub team practice project · Frontend starter</footer>
+  <!-- Footer -->
+  <footer class="container footer">
+    Git & GitHub team practice project · Frontend starter
+  </footer>
+
+  <!-- JavaScript -->
   <script src="js/tasks.js"></script>
   <script src="js/main.js"></script>
+
 </body>
 </html>

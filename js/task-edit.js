@@ -1,33 +1,62 @@
 
-const params = new URLSearchParams(window.location.search);
+/* =========================================
+   EDIT TASK MODULE
+========================================= */
 
+// Get task ID from URL
+const params = new URLSearchParams(window.location.search);
 const taskId = params.get("id");
 
+// Form elements
 const editForm = document.getElementById("edit-task-form");
 
 const titleInput = document.getElementById("edit-title");
 const descriptionInput = document.getElementById("edit-description");
 const assigneeInput = document.getElementById("edit-assignee");
 const statusInput = document.getElementById("edit-status");
+const categoryInput = document.getElementById("edit-category");
 
-// Load members
+/* =========================================
+   1. POPULATE TEAM MEMBERS
+========================================= */
+
 function populateMembers() {
     TEAM_MEMBERS.forEach(member => {
-        const option = document.createElement("option");
-
-        option.value = member.id;
-        option.textContent = member.name;
-
-        assigneeInput.appendChild(option);
+        assigneeInput.add(
+            new Option(member.name, member.id)
+        );
     });
 }
 
-// Find task
-function findTask() {
-    return getTasks().find(task => task.id === taskId);
+/* =========================================
+   2. POPULATE CATEGORIES
+========================================= */
+
+function populateCategories() {
+    categoryInput.innerHTML =
+        '<option value="">Select category</option>';
+
+    getCategories().forEach(category => {
+        categoryInput.add(
+            new Option(category.name, category.id)
+        );
+    });
 }
 
-// Load existing task details
+/* =========================================
+   3. FIND TASK
+========================================= */
+
+function findTask() {
+    return getTasks().find(task =>
+        task.id === taskId
+    );
+}
+
+/* =========================================
+   4. LOAD EXISTING TASK DETAILS
+========================================= */
+
 function loadTaskDetails() {
     const task = findTask();
 
@@ -43,9 +72,9 @@ function loadTaskDetails() {
     descriptionInput.value = task.description || "";
 
     // Support older tasks assigned using member names
-    const member = TEAM_MEMBERS.find(
-        item => item.id === task.assignee ||
-                item.name === task.assignee
+    const member = TEAM_MEMBERS.find(item =>
+        item.id === task.assignee ||
+        item.name === task.assignee
     );
 
     assigneeInput.value = member
@@ -54,11 +83,17 @@ function loadTaskDetails() {
 
     statusInput.value = task.status || "Pending";
 
+    // Load the saved category
+    categoryInput.value = task.categoryId || "";
+
     return true;
 }
 
-// Save updated task
-editForm.addEventListener("submit", function(event) {
+/* =========================================
+   5. SAVE UPDATED TASK
+========================================= */
+
+editForm.addEventListener("submit", event => {
     event.preventDefault();
 
     const task = findTask();
@@ -70,59 +105,93 @@ editForm.addEventListener("submit", function(event) {
 
     const title = titleInput.value.trim();
 
-    if (!title || !assigneeInput.value) {
-        alert("Please enter a title and select a member.");
+    if (
+        !title ||
+        !assigneeInput.value ||
+        !categoryInput.value
+    ) {
+        alert(
+            "Please enter a title, select a member and choose a category."
+        );
+
         return;
     }
 
-    updateTask(taskId, {
+    // Confirm that selected category still exists
+    const categoryExists = getCategories().some(category =>
+        category.id === categoryInput.value
+    );
+
+    if (!categoryExists) {
+        alert("Selected category no longer exists. Please choose another.");
+
+        populateCategories();
+
+        return;
+    }
+
+    const saved = updateTask(taskId, {
         title: title,
         description: descriptionInput.value.trim(),
         assignee: assigneeInput.value,
-        status: statusInput.value
+        status: statusInput.value,
+        categoryId: categoryInput.value
     });
+
+    if (!saved) {
+        alert("Could not update the task. Please try again.");
+        return;
+    }
 
     alert("Task updated successfully!");
 
     window.location.href = "tasks.html";
 });
 
-// Initialize
-populateMembers();
+/* =========================================
+   6. DELETE TASK
+========================================= */
 
-if (taskId) {
-    loadTaskDetails();
-} else {
-    alert("No task selected.");
-    window.location.href = "tasks.html";
-}
+const deleteButton =
+    document.getElementById("delete-task-button");
 
-// Delete task functionality
+if (deleteButton) {
+    deleteButton.addEventListener("click", () => {
 
-const deleteButton = document.getElementById("delete-task-button");
+        const task = findTask();
 
-deleteButton.addEventListener("click", function() {
+        if (!task) {
+            alert("Task not found!");
+            return;
+        }
 
-    const task = findTask();
+        const confirmDelete = confirm(
+            `Are you sure you want to delete "${task.title}"?`
+        );
 
-    if (!task) {
-        alert("Task not found!");
-        return;
-    }
+        if (!confirmDelete) {
+            return;
+        }
 
-    const confirmDelete = confirm(
-        `Are you sure you want to delete "${task.title}"?`
-    );
-
-    if (confirmDelete) {
-
-        // Delete task using existing helper function
         deleteTask(taskId);
 
         alert("Task deleted successfully!");
 
-        // Return to All Tasks page
         window.location.href = "tasks.html";
-    }
+    });
+}
 
-});
+/* =========================================
+   7. INITIALIZE EDIT TASK PAGE
+========================================= */
+
+populateMembers();
+populateCategories();
+
+if (taskId) {
+    loadTaskDetails();
+} else {
+    alert("No task selected!");
+
+    window.location.href = "tasks.html";
+}

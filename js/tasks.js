@@ -1,61 +1,118 @@
 
+/* =========================================
+   TASK MANAGEMENT MODULE
+========================================= */
+
 const TASKS_STORAGE_KEY = "teamTaskManager.tasks";
 
-// Get all tasks
+/* =========================================
+   1. GET ALL TASKS
+========================================= */
+
 function getTasks() {
     try {
-        return JSON.parse(
-            localStorage.getItem(TASKS_STORAGE_KEY)
-        ) || [];
+        const data = localStorage.getItem(TASKS_STORAGE_KEY);
+
+        return data ? JSON.parse(data) : [];
+
     } catch (error) {
         console.error("Could not read saved tasks:", error);
         return [];
     }
 }
 
-// Save tasks
+/* =========================================
+   2. SAVE TASKS
+========================================= */
+
 function saveTasks(tasks) {
-    localStorage.setItem(
-        TASKS_STORAGE_KEY,
-        JSON.stringify(tasks)
-    );
+    try {
+        localStorage.setItem(
+            TASKS_STORAGE_KEY,
+            JSON.stringify(tasks)
+        );
+
+        return true;
+
+    } catch (error) {
+        console.error("Could not save tasks:", error);
+        return false;
+    }
 }
 
-// Create task
+/* =========================================
+   3. GENERATE TASK ID
+========================================= */
+
+function generateTaskId() {
+    if (
+        typeof crypto !== "undefined" &&
+        typeof crypto.randomUUID === "function"
+    ) {
+        return crypto.randomUUID();
+    }
+
+    return String(Date.now());
+}
+
+/* =========================================
+   4. CREATE TASK
+========================================= */
+
 function createTask(task) {
     const tasks = getTasks();
 
-    tasks.push({
-        id: crypto.randomUUID
-            ? crypto.randomUUID()
-            : String(Date.now()),
+    const newTask = {
+        id: generateTaskId(),
 
         title: task.title,
         description: task.description || "",
         assignee: task.assignee || "Unassigned",
         status: task.status || "Pending",
-        createdAt: new Date().toISOString()
-    });
 
-    saveTasks(tasks);
+        // Store the selected category ID
+        categoryId: task.categoryId || "",
+
+        createdAt: new Date().toISOString()
+    };
+
+    tasks.push(newTask);
+
+    return saveTasks(tasks);
 }
 
-// Update task
+/* =========================================
+   5. UPDATE TASK
+========================================= */
+
 function updateTask(id, updates) {
-    const tasks = getTasks().map(task =>
+    const tasks = getTasks();
+
+    const taskExists = tasks.some(task => task.id === id);
+
+    if (!taskExists) {
+        return false;
+    }
+
+    const updatedTasks = tasks.map(task =>
         task.id === id
             ? { ...task, ...updates }
             : task
     );
 
-    saveTasks(tasks);
+    return saveTasks(updatedTasks);
 }
 
-// Delete task
+/* =========================================
+   6. DELETE TASK
+========================================= */
+
 function deleteTask(id) {
-    const tasks = getTasks().filter(
+    const tasks = getTasks();
+
+    const updatedTasks = tasks.filter(
         task => task.id !== id
     );
 
-    saveTasks(tasks);
+    return saveTasks(updatedTasks);
 }

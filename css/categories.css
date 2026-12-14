@@ -1,0 +1,52 @@
+
+.category-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #e7ebf2;
+    border-radius: 10px;
+    background: white;
+}
+
+.category-item h3 {
+    margin: 0 0 5px;
+}
+
+.category-item p {
+    margin: 0;
+    color: #667085;
+    font-size: 13px;
+}
+
+.category-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.category-message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.category-message.success {
+    color: #067647;
+}
+
+.category-message.error {
+    color: #b42318;
+}
+
+@media (max-width: 600px) {
+    .category-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
